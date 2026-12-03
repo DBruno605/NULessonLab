@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Neumann Lesson Lab</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="builder.css">
+</head>
+<body class="builder">
+<header class="bhead">
+  <div class="brand"><span class="logo" aria-hidden="true">NL</span><span>Lesson Lab<small>for Neumann University courses</small></span></div>
+  <span class="spacer"></span>
+  <span id="saved" class="small" aria-live="polite"></span>
+  <button class="btn small hidden" id="homeBtn" type="button">My lessons</button>
+  <button class="btn small hidden" id="paperBtn" type="button">Paper kit</button>
+  <button class="btn small blue hidden" id="previewBtn" type="button">Preview as a student</button>
+  <button class="btn small primary hidden" id="shareBtn" type="button">Share to Canvas</button>
+</header>
+
+<!-- start screen -->
+<main id="start" class="wrap">
+  <section class="card hero-card">
+    <h1>Build a lesson</h1>
+    <p class="lede">Paste a reading or lecture notes, or upload slides or a document. Lesson Lab drafts the slides and activities, and you add annotation rounds that fade from guided to independent, plus a coaching conference to close the cycle.</p>
+    <div class="cv-row hidden" aria-hidden="true">
+      <label class="field" for="cvLink"><span>Turn an existing Canvas page into a lesson</span></label>
+      <div class="copy"><input id="cvLink" class="text" placeholder="Paste a Canvas page, assignment, discussion, or module link" autocomplete="off"><button class="btn small blue" id="cvBtn" type="button">Get it</button></div>
+    </div>
+    <label class="src-label" for="src">Lesson text</label>
+    <textarea id="src" class="answer" rows="9" placeholder="Paste a reading, lecture notes, a glossary (Term: definition), or a sequence of steps…"></textarea>
+    <div class="row">
+      <label class="btn small" for="file">Upload slides (.pdf, .pptx), .docx, or .txt</label>
+      <input id="file" type="file" accept=".docx,.pptx,.pdf,.txt,.md,.json" class="hidden">
+      <label class="small">Make
+        <select id="kind" class="pick"><option value="lesson">a lesson</option><option value="reading">a close reading lesson</option></select>
+      </label>
+      <label class="small">Course level
+        <select id="grade" class="pick"><option value="">Any</option><option selected>100-level</option><option>200-level</option><option>300-level</option><option>400-level</option><option>Graduate</option></select>
+      </label>
+      <label class="small hidden" id="picWrap"><input type="checkbox" id="usePics" checked><span id="picLabel"> Keep slide pictures</span></label>
+      <label class="small hidden" id="aiWrap"><input type="checkbox" id="useAi"> Draft with Claude (better questions, small cost)</label>
+      <span class="spacer"></span>
+      <button class="btn primary" id="makeBtn" type="button">Make my lesson</button>
+    </div>
+    <div id="readWrap" class="read-opts hidden">
+      <p class="small"><b>Close reading lesson:</b> paste or upload one text. Lesson Lab numbers the paragraphs, picks the key terms, and builds a guided close reading (Notice, Analyze, Interpret, Connect). Your text is never rewritten. Add an Annotate the Text card afterward to have students mark it up.</p>
+      <div class="read-grid">
+        <label class="field"><span>Title</span><input id="rdTitle" class="text" placeholder="Taken from the text if blank"></label>
+        <label class="field"><span>Week and session</span><input id="rdLabel" class="text" placeholder="Week 4, Session 2"></label>
+        <label class="field"><span>Focus skill</span><input id="rdSkill" class="text" placeholder="evaluate how an author supports a claim"></label>
+        <label class="field"><span>Course outcome</span><input id="rdStd" class="text" placeholder="CLO 2 (optional)"></label>
+        <label class="field"><span>Close reading</span><select id="rdClose" class="pick"><option value="hs">Notice, Analyze, Interpret, Connect</option><option value="ms">Notice, Ask, Explain</option><option value="off">None</option></select></label>
+        <label class="field"><span>Section to model</span><input id="rdFocus" class="text" placeholder="Paragraph 4, or a phrase from it"></label>
+        <label class="field"><span>Key terms</span><input id="rdCount" class="text" type="number" min="3" max="10" value="5"></label>
+        <label class="field"><span>Terms to include</span><input id="rdMust" class="text" placeholder="metacognition: thinking about one’s own thinking"></label>
+        <label class="field wide"><span>Lecture slides link (Canvas page only)</span><input id="rdSlides" class="text" placeholder="Google Slides link (optional)"></label>
+      </div>
+      <p class="small" id="rdHint">Without Claude, students work out new terms from context, and each close reading step models how a careful reader does it. Add “term: definition” above to supply definitions yourself.</p>
+    </div>
+    <p id="startMsg" class="feedback" role="status"></p>
+    <div class="row" style="margin-top:8px">
+      <button class="btn ghost" id="blankBtn" type="button">Start from a blank lesson</button>
+      <button class="btn ghost" id="sampleBtn" type="button">Open the sample: scaffolding and gradual release</button>
+    </div>
+  </section>
+  <section class="card how">
+    <h2>From guided to independent annotation</h2>
+    <ol class="how-steps">
+      <li><b>Guided</b><span>Students study your model annotations and use sentence stems with shared codes.</span></li>
+      <li><b>Supported</b><span>Stems stay on. Your annotations unlock only after students reach the target on their own.</span></li>
+      <li><b>Independent</b><span>No supports. After submitting, students see how their reading compares with yours.</span></li>
+      <li><b>Coaching conference</b><span>Students rate themselves, reflect on the comparison, and set one goal you discuss together.</span></li>
+    </ol>
+    <p class="small">Every annotation card prints as a paper version with the same codes, a wide margin, and a log for bringing paper annotations back on screen.</p>
+  </section>
+  <section class="card" id="mine" style="margin-top:20px">
+    <div class="row"><h2>My lessons</h2><span class="spacer"></span>
+      <button class="btn small" id="backupBtn" type="button">Back up all</button>
+      <label class="btn small" for="restore">Restore</label><input id="restore" type="file" accept=".json" class="hidden">
+    </div>
+    <p class="small">Saved in this browser. Back up now and then, or open a lesson's student link to get it back.</p>
+    <div id="mineBar" class="row bulk-bar"></div>
+    <ul id="mineList" class="mine"></ul>
+  </section>
+  <p class="small disclaimer">Inspired by Neumann University; not an official university product.</p>
+</main>
+
+<!-- editor -->
+<main id="editor" class="edit hidden">
+  <aside class="deck">
+    <div class="deck-head">
+      <input id="title" class="text title-in" aria-label="Lesson title">
+      <div class="row"><button class="chip" id="lookBtn" type="button">Look</button><button class="chip" id="settingsBtn" type="button">Settings</button><button class="chip" id="gameBtn" type="button">Badges</button><button class="chip" id="fxBtn" type="button">Motion</button></div>
+    </div>
+    <div id="deckBar" class="row bulk-bar"></div>
+    <ol id="deck" class="deck-list"></ol>
+    <div class="add">
+      <div class="small">Add a card</div>
+      <div id="addRow" class="add-grid"></div>
+    </div>
+  </aside>
+  <section class="pane">
+    <div id="form" class="card form"></div>
+    <div id="issues" class="issues"></div>
+  </section>
+  <section class="pv">
+    <div class="small pv-label">Student view</div>
+    <iframe id="pv" title="Student preview" src="play.html?preview=1"></iframe>
+  </section>
+</main>
+
+<dialog id="dlg" class="dlg"><form method="dialog" class="dlg-body" id="dlgBody"></form></dialog>
+
+<script src="lesson-core.js"></script>
+<script src="game.js"></script>
+<script src="fx.js"></script>
+<script src="draft.js"></script>
+<script src="reading.js"></script>
+<script src="sample.js"></script>
+<script src="builder.js"></script>
+</body>
+</html>
