@@ -51,7 +51,12 @@
     Evidence: ['This supports the claim that…', 'The evidence offered is…'],
     Question: ['I wonder whether…', 'How would this hold when…'],
     Connection: ['This connects to … because…', 'In my field placement, I saw…'],
-    Critique: ['This assumes that…', 'A counterargument would be…']
+    Critique: ['This assumes that…', 'A counterargument would be…'],
+    Cut: ['A listener does not need this because…', 'I can say this more briefly as…'],
+    Signpost: ['Out loud, I will signal this with…', 'Listeners need to hear that…'],
+    'Say it simpler': ['Spoken aloud, this becomes…', 'I will split this into…'],
+    'Pause and stress': ['I will pause here because…', 'I will stress the word … because…'],
+    Bridge: ['This connects to my panelmates because…', 'An audience member might ask…']
   };
   var COACH_LEVELS = ['Beginning', 'Developing', 'Proficient', 'Exemplary'];
   var NEXT_STEPS = ['Schedule a coaching conference with my instructor', 'Trade annotations with a peer for feedback', 'Revise my annotations and resubmit', 'Move on to independent annotation next time'];
