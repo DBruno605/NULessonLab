@@ -310,6 +310,9 @@
   $('panelBtn').addEventListener('click', function () {
     if (window.PANEL_LESSON) openLesson(C.clean(JSON.parse(JSON.stringify(window.PANEL_LESSON))));
   });
+  $('surveyBtn').addEventListener('click', function () {
+    if (window.SURVEY_LESSON) openLesson(C.clean(JSON.parse(JSON.stringify(window.SURVEY_LESSON))));
+  });
   $('sampleBtn').addEventListener('click', function () {
     if (window.SAMPLE_LESSON) { openLesson(C.clean(JSON.parse(JSON.stringify(window.SAMPLE_LESSON)))); return; }
     $('src').value = window.SAMPLE_TEXT; $('makeBtn').click();
